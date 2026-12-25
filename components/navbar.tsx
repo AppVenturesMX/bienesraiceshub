@@ -18,7 +18,7 @@ function scrollTo(id: string) {
 }
 
 const linkClass =
-  "text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white"
+  "whitespace-nowrap text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:text-sm xl:text-base"
 
 export function Navbar({ mode = "hub", whatsappUrl = GENERAL_WHATSAPP_URL }: NavbarProps) {
   return (
@@ -31,43 +31,51 @@ export function Navbar({ mode = "hub", whatsappUrl = GENERAL_WHATSAPP_URL }: Nav
           </span>
         </Link>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-8 md:flex lg:gap-5 xl:gap-8">
           {mode === "property" ? (
             <>
               <button
                 onClick={() => scrollTo("ubicacion")}
-                className="text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white"
+                className="whitespace-nowrap text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:text-sm xl:text-base"
               >
                 Ubicación
               </button>
               <button
                 onClick={() => scrollTo("espacios")}
-                className="text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white"
+                className="whitespace-nowrap text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:text-sm xl:text-base"
               >
                 La propiedad
               </button>
             </>
           ) : mode === "media" ? (
-            <Link href="/#propiedades" className={linkClass}>
-              Propiedades
-            </Link>
+            <>
+              <Link href="/#nosotros" className={linkClass}>
+                Por qué nosotros
+              </Link>
+              <Link href="/#propiedades" className={linkClass}>
+                Propiedades
+              </Link>
+              <Link href="/#como-funciona" className={linkClass}>
+                Cómo funciona
+              </Link>
+            </>
           ) : mode === "about" ? (
             <>
               <Link
                 href="/"
-                className="text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white"
+                className="whitespace-nowrap text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:text-sm xl:text-base"
               >
                 Inicio
               </Link>
               <button
                 onClick={() => scrollTo("especialidades")}
-                className="text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white"
+                className="whitespace-nowrap text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:text-sm xl:text-base"
               >
                 Especialidades
               </button>
               <button
                 onClick={() => scrollTo("valores")}
-                className="text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white"
+                className="whitespace-nowrap text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:text-sm xl:text-base"
               >
                 Valores
               </button>
@@ -76,19 +84,19 @@ export function Navbar({ mode = "hub", whatsappUrl = GENERAL_WHATSAPP_URL }: Nav
             <>
               <button
                 onClick={() => scrollTo("nosotros")}
-                className="text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white"
+                className="whitespace-nowrap text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:text-sm xl:text-base"
               >
                 Por qué nosotros
               </button>
               <button
                 onClick={() => scrollTo("propiedades")}
-                className="text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white"
+                className="whitespace-nowrap text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:text-sm xl:text-base"
               >
                 Propiedades
               </button>
               <button
                 onClick={() => scrollTo("como-funciona")}
-                className="text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white"
+                className="whitespace-nowrap text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:text-sm xl:text-base"
               >
                 Cómo funciona
               </button>
@@ -96,10 +104,10 @@ export function Navbar({ mode = "hub", whatsappUrl = GENERAL_WHATSAPP_URL }: Nav
           )}
           {mode !== "property" && (
             <>
-              <Link href="/videos" className={linkClass}>
+              <Link href="/videos" className={`${linkClass} hidden lg:inline`}>
                 Videos
               </Link>
-              <Link href="/revista" className={linkClass}>
+              <Link href="/revista" className={`${linkClass} hidden lg:inline`}>
                 Revista
               </Link>
             </>
