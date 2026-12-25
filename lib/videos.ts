@@ -20,6 +20,15 @@ export type HubVideo = {
 
 export const videos: HubVideo[] = [
   {
+    id: "recorrido-casa-granizo",
+    slug: "granizo-playas-tijuana",
+    titulo: "Recorrido por Casa Granizo",
+    lugar: "Playas de Tijuana",
+    frase: "Pasa, te abro la puerta de Casa Granizo.",
+    segundos: 22,
+    fecha: "2026-12-25",
+  },
+  {
     id: "terreno-malecon",
     slug: "terreno-209m2-playas-de-tijuana",
     titulo: "Terreno Malecón",
