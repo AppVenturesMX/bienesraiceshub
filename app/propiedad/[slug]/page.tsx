@@ -4,6 +4,7 @@ import { Navbar } from "@/components/navbar"
 import { PropertyHero } from "@/components/property-hero"
 import { PropertyTrustBar } from "@/components/property-trust-bar"
 import { Galeria } from "@/components/galeria"
+import { PropertyVideo } from "@/components/property-video"
 import { Ubicacion } from "@/components/ubicacion"
 import { Espacios } from "@/components/espacios"
 import { PropertyHubStrength } from "@/components/property-hub-strength"
@@ -14,6 +15,7 @@ import { FloatingButtons } from "@/components/floating-buttons"
 import { getPropertyWhatsAppUrl } from "@/lib/properties"
 import { getPropertyBySlug } from "@/lib/properties-db"
 import { SITE_NAME, SITE_URL } from "@/lib/site"
+import { videoDePropiedad } from "@/lib/videos"
 
 export const dynamic = "force-dynamic"
 
@@ -65,6 +67,7 @@ export default async function PropertyPage({ params }: PageProps) {
 
   const whatsappUrl = getPropertyWhatsAppUrl(property)
   const canonicalUrl = `${SITE_URL}/propiedad/${property.slug}`
+  const video = videoDePropiedad(property.slug)
 
   // Datos estructurados (schema.org/JSON-LD) — ver
   // claude/estrategia-seo-google-oct-2026.md, sección 1. No se incluye la
@@ -122,6 +125,7 @@ export default async function PropertyPage({ params }: PageProps) {
         />
         <PropertyTrustBar />
         <Galeria fotos={property.gallery} />
+        {video && <PropertyVideo video={video} whatsappUrl={whatsappUrl} />}
         <Ubicacion property={property} />
         <Espacios property={property} />
         <PropertyHubStrength />

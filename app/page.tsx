@@ -4,6 +4,7 @@ import { HubHero } from "@/components/hub-hero"
 import { HubTrustBar } from "@/components/hub-trust-bar"
 import { HubWhyUs } from "@/components/hub-why-us"
 import { HubHowItWorks } from "@/components/hub-how-it-works"
+import { HubMedia } from "@/components/hub-media"
 import { HubCtaBand } from "@/components/hub-cta-band"
 import { PropertyCard } from "@/components/property-card"
 import { Reveal } from "@/components/reveal"
@@ -92,6 +93,8 @@ export default async function Page() {
             </div>
           </div>
         </section>
+
+        <HubMedia />
 
         <section className="bg-white py-20 sm:py-24">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">

@@ -21,7 +21,15 @@ export function SiteFooter({ disclaimer }: SiteFooterProps) {
           <p className="mt-4 text-sm leading-relaxed text-slate-500">{disclaimer}</p>
         )}
 
-        <p className="mt-4 flex items-center justify-center gap-2 text-sm text-slate-500">
+        <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-slate-500">
+          <Link href="/videos" className="underline underline-offset-2 hover:text-emerald-700">
+            Videos
+          </Link>
+          <span aria-hidden="true">·</span>
+          <Link href="/revista" className="underline underline-offset-2 hover:text-emerald-700">
+            Revista
+          </Link>
+          <span aria-hidden="true">·</span>
           <Link href="/nosotros" className="underline underline-offset-2 hover:text-emerald-700">
             Quiénes somos
           </Link>

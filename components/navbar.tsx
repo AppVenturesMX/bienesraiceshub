@@ -8,7 +8,7 @@ import { brandFont } from "@/lib/fonts"
 
 type NavbarProps = {
   /** En una página de propiedad, ancla a sus propias secciones internas. En el home del Hub, enlaza a la sección de propiedades. En "Quiénes somos", ancla a sus propias secciones. */
-  mode?: "hub" | "property" | "about"
+  mode?: "hub" | "property" | "about" | "media"
   whatsappUrl?: string
 }
 
@@ -16,6 +16,9 @@ function scrollTo(id: string) {
   const el = document.getElementById(id)
   if (el) el.scrollIntoView({ behavior: "smooth" })
 }
+
+const linkClass =
+  "text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white"
 
 export function Navbar({ mode = "hub", whatsappUrl = GENERAL_WHATSAPP_URL }: NavbarProps) {
   return (
@@ -44,6 +47,10 @@ export function Navbar({ mode = "hub", whatsappUrl = GENERAL_WHATSAPP_URL }: Nav
                 La propiedad
               </button>
             </>
+          ) : mode === "media" ? (
+            <Link href="/#propiedades" className={linkClass}>
+              Propiedades
+            </Link>
           ) : mode === "about" ? (
             <>
               <Link
@@ -85,6 +92,16 @@ export function Navbar({ mode = "hub", whatsappUrl = GENERAL_WHATSAPP_URL }: Nav
               >
                 Cómo funciona
               </button>
+            </>
+          )}
+          {mode !== "property" && (
+            <>
+              <Link href="/videos" className={linkClass}>
+                Videos
+              </Link>
+              <Link href="/revista" className={linkClass}>
+                Revista
+              </Link>
             </>
           )}
         </div>

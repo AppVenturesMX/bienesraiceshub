@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { articulos } from "@/lib/revista"
 import { SITE_URL } from "@/lib/site"
 import { getAllProperties } from "@/lib/properties-db"
 
@@ -21,6 +22,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.5,
     },
+    {
+      url: `${SITE_URL}/videos`,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/revista`,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    ...articulos.map((a) => ({
+      url: `${SITE_URL}/revista/${a.slug}`,
+      lastModified: a.fecha,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
   ]
 
   const propertyRoutes: MetadataRoute.Sitemap = properties.map((property) => ({
