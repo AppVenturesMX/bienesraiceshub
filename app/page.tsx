@@ -92,7 +92,7 @@ export default async function Page() {
         <HubWhyUs />
 
         <section id="propiedades" className="scroll-mt-20 bg-slate-50 py-20 sm:py-28">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <h2 className={`${brandFont.className} text-balance text-4xl leading-[1.02] tracking-tight sm:text-6xl text-slate-900`}>
               Propiedades disponibles
             </h2>

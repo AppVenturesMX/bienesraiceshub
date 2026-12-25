@@ -15,18 +15,18 @@ function Precio({ property }: { property: Property }) {
 export function FeaturedPropertyCard({ property }: { property: Property }) {
   return (
     <Link href={`/propiedad/${property.slug}`} className="group block">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-slate-800 sm:aspect-[16/10] md:aspect-[4/5]">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-slate-800 sm:aspect-[16/10] md:aspect-[3/5] lg:aspect-[4/5]">
         <img
           src={property.heroImage.src}
           alt={property.heroImage.alt}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 via-45% to-transparent to-75%" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/75 via-45% to-transparent to-80%" aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0 p-5 text-white lg:p-7">
-          <p className="text-sm font-semibold text-emerald-300">{property.locationBadge}</p>
+          <p className="text-sm font-semibold text-white">{property.locationBadge}</p>
           <h3
-            className={`${brandFont.className} mb-5 mt-2 text-balance text-4xl leading-[1.02] tracking-tight md:text-3xl lg:text-[2.6rem]`}
+            className={`${brandFont.className} mb-5 mt-2 text-balance text-4xl leading-[1.02] tracking-tight md:text-2xl lg:text-4xl xl:text-[2.6rem]`}
           >
             {property.titleHook || property.title}
           </h3>
