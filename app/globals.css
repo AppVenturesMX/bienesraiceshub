@@ -161,3 +161,63 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Portada del inicio: dos hojas que se abren al cargar y un avance hacia la
+   puerta al bajar. Sin JavaScript; se desactiva con "reducir movimiento". */
+.portada-hoja {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portada-hoja {
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    width: 50.5%;
+    z-index: 10;
+    pointer-events: none;
+    background: #022c22;
+    visibility: hidden;
+  }
+  .portada-hoja-izq {
+    left: 0;
+    border-right: 2px solid #34d399;
+    transform: translateX(-101%);
+    animation: portada-abre 1.15s cubic-bezier(0.76, 0, 0.18, 1) 0.15s backwards;
+  }
+  .portada-hoja-der {
+    right: 0;
+    border-left: 2px solid #34d399;
+    transform: translateX(101%);
+    animation: portada-abre 1.15s cubic-bezier(0.76, 0, 0.18, 1) 0.15s backwards;
+  }
+  .portada-texto {
+    animation: portada-sube 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+  }
+  .portada-texto-2 {
+    animation-delay: 0.72s;
+  }
+  @supports (animation-timeline: scroll()) {
+    .portada-foto {
+      transform-origin: 72% 60%;
+      animation: portada-avanza linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100vh;
+    }
+  }
+}
+@keyframes portada-abre {
+  from {
+    transform: none;
+    visibility: visible;
+  }
+}
+@keyframes portada-sube {
+  from {
+    transform: translateY(2.5rem);
+  }
+}
+@keyframes portada-avanza {
+  to {
+    transform: scale(1.35);
+  }
+}

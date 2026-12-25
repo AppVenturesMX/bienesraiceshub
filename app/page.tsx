@@ -44,7 +44,16 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Page() {
   const properties = await getAllProperties()
-  const mosaic = getHeroMosaicImages(properties, 8)
+  // La foto de portada es de Casa Arrecife; su precio y su estado salen de la base de datos.
+  const arrecife = properties.find((p) => p.slug === "arrecife-san-antonio-del-mar")
+  const destacada =
+    arrecife && arrecife.status !== "vendida" && arrecife.status !== "apartada"
+      ? {
+          slug: arrecife.slug,
+          lugar: "San Antonio del Mar",
+          precio: `$${arrecife.price.toLocaleString("en-US")} ${arrecife.currency}`,
+        }
+      : undefined
 
   // Datos estructurados (schema.org/JSON-LD) a nivel de negocio — ayuda a
   // que Google y los motores de IA identifiquen a Bienes Raíces Hub como
@@ -71,7 +80,7 @@ export default async function Page() {
       />
       <Navbar mode="hub" />
       <main>
-        <HubHero mosaic={mosaic} />
+        <HubHero destacada={destacada} />
         <HubTrustBar />
 
         <HubWhyUs />

@@ -18,7 +18,7 @@ function scrollTo(id: string) {
 }
 
 const linkClass =
-  "whitespace-nowrap text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:text-sm xl:text-base"
+  "text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:whitespace-nowrap lg:text-sm xl:text-base"
 
 export function Navbar({ mode = "hub", whatsappUrl = GENERAL_WHATSAPP_URL }: NavbarProps) {
   return (
@@ -31,18 +31,18 @@ export function Navbar({ mode = "hub", whatsappUrl = GENERAL_WHATSAPP_URL }: Nav
           </span>
         </Link>
 
-        <div className="hidden items-center gap-8 md:flex lg:gap-5 xl:gap-8">
+        <div className="hidden items-center lg:flex lg:gap-5 xl:gap-8">
           {mode === "property" ? (
             <>
               <button
                 onClick={() => scrollTo("ubicacion")}
-                className="whitespace-nowrap text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:text-sm xl:text-base"
+                className="text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:whitespace-nowrap lg:text-sm xl:text-base"
               >
                 Ubicación
               </button>
               <button
                 onClick={() => scrollTo("espacios")}
-                className="whitespace-nowrap text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:text-sm xl:text-base"
+                className="text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:whitespace-nowrap lg:text-sm xl:text-base"
               >
                 La propiedad
               </button>
@@ -63,19 +63,19 @@ export function Navbar({ mode = "hub", whatsappUrl = GENERAL_WHATSAPP_URL }: Nav
             <>
               <Link
                 href="/"
-                className="whitespace-nowrap text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:text-sm xl:text-base"
+                className="text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:whitespace-nowrap lg:text-sm xl:text-base"
               >
                 Inicio
               </Link>
               <button
                 onClick={() => scrollTo("especialidades")}
-                className="whitespace-nowrap text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:text-sm xl:text-base"
+                className="text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:whitespace-nowrap lg:text-sm xl:text-base"
               >
                 Especialidades
               </button>
               <button
                 onClick={() => scrollTo("valores")}
-                className="whitespace-nowrap text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:text-sm xl:text-base"
+                className="text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:whitespace-nowrap lg:text-sm xl:text-base"
               >
                 Valores
               </button>
@@ -84,19 +84,19 @@ export function Navbar({ mode = "hub", whatsappUrl = GENERAL_WHATSAPP_URL }: Nav
             <>
               <button
                 onClick={() => scrollTo("nosotros")}
-                className="whitespace-nowrap text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:text-sm xl:text-base"
+                className="text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:whitespace-nowrap lg:text-sm xl:text-base"
               >
                 Por qué nosotros
               </button>
               <button
                 onClick={() => scrollTo("propiedades")}
-                className="whitespace-nowrap text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:text-sm xl:text-base"
+                className="text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:whitespace-nowrap lg:text-sm xl:text-base"
               >
                 Propiedades
               </button>
               <button
                 onClick={() => scrollTo("como-funciona")}
-                className="whitespace-nowrap text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:text-sm xl:text-base"
+                className="text-base font-semibold text-slate-100 drop-shadow-sm transition-colors hover:text-white lg:whitespace-nowrap lg:text-sm xl:text-base"
               >
                 Cómo funciona
               </button>

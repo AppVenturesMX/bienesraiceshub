@@ -1,82 +1,65 @@
-"use client"
-
-import { motion } from "framer-motion"
-import { ShieldCheck } from "lucide-react"
+import Link from "next/link"
+import { ArrowDown } from "lucide-react"
 import { IntentSelector } from "./intent-selector"
-import { HubMark } from "./hub-mark"
+import { brandFont } from "@/lib/fonts"
 import { SITE_TAGLINE } from "@/lib/site"
-import type { GaleriaImage } from "@/lib/properties"
 
-export function HubHero({ mosaic = [] }: { mosaic?: GaleriaImage[] }) {
+type HubHeroProps = {
+  /** Propiedad de la foto de portada. Si ya no está disponible, la foto se muestra sin su etiqueta de venta. */
+  destacada?: { slug: string; lugar: string; precio: string }
+}
+
+// La portada es una foto real del catálogo: la sala de Casa Arrecife con las
+// puertas abiertas al mar. Al cargar, dos hojas se abren y la descubren; al
+// bajar, la cámara avanza hacia la puerta. Las animaciones están en globals.css.
+export function HubHero({ destacada }: HubHeroProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-slate-950">
-      {mosaic.length > 0 && (
-        <div
-          className="absolute inset-0 grid grid-cols-2 gap-2 p-2 sm:grid-cols-3 lg:grid-cols-4"
-          aria-hidden="true"
-        >
-          {mosaic.map((img, i) => (
-            <div key={i} className="overflow-hidden rounded-2xl">
-              <motion.img
-                src={img.src}
-                alt=""
-                className="h-full w-full object-cover saturate-[1.2] contrast-[1.08] brightness-[1.05]"
-                initial={{ scale: 1 }}
-                animate={{ scale: 1.08 }}
-                transition={{
-                  duration: 14,
-                  delay: i * 0.4,
-                  repeat: Infinity,
-                  repeatType: "reverse",
-                  ease: "easeInOut",
-                }}
-              />
-            </div>
-          ))}
+    <section className="relative isolate overflow-hidden bg-slate-950 text-white">
+      <div className="relative flex min-h-[100svh] flex-col justify-end">
+        <div className="absolute inset-x-0 top-0 -z-10 h-[66%] overflow-hidden md:h-full" aria-hidden="true">
+          <img
+            src="/media/portada-arrecife.jpg"
+            alt=""
+            fetchPriority="high"
+            className="portada-foto h-full w-full object-cover object-[84%_100%] md:object-bottom"
+          />
+          <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-slate-950/80 to-transparent" />
+          <div className="absolute inset-x-0 -bottom-px h-1/2 bg-gradient-to-t from-slate-950 via-slate-950/75 to-transparent md:h-3/5" />
         </div>
-      )}
-      <div
-        className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-slate-950/62 to-slate-950/92"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-slate-950/75 to-transparent sm:h-44"
-        aria-hidden="true"
-      />
-      <HubMark className="pointer-events-none absolute -bottom-6 -right-6 h-64 w-64 text-emerald-400 opacity-[0.22] sm:h-80 sm:w-80" />
 
-      <div className="relative mx-auto flex min-h-[78vh] max-w-5xl flex-col items-center gap-8 px-4 pb-16 pt-32 text-center sm:px-6 lg:pb-20 lg:pt-40">
-        <motion.span
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-emerald-400"
-        >
-          <ShieldCheck className="h-4 w-4" />
-          Baja California
-        </motion.span>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="text-balance text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl"
-        >
-          Valor Hub: del primer contacto al cierre, todo conectado.
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="max-w-xl text-pretty text-lg leading-relaxed text-slate-200"
-        >
-          {SITE_TAGLINE}
-        </motion.p>
-
-        <div className="mt-2 w-full max-w-3xl">
-          <IntentSelector />
+        <div className="mx-auto w-full max-w-6xl px-4 pb-32 pt-32 sm:px-6 md:pb-16">
+          <h1
+            className={`${brandFont.className} portada-texto text-[clamp(3.25rem,9vw,8.25rem)] leading-[0.92] tracking-[-0.045em]`}
+          >
+            Abre la puerta <span className="md:block">a Baja California.</span>
+          </h1>
+          <div className="portada-texto portada-texto-2 mt-7 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+            <p className="max-w-xl text-pretty text-lg leading-relaxed text-slate-100">{SITE_TAGLINE}</p>
+            <a
+              href="#propiedades"
+              className="inline-flex min-h-14 shrink-0 items-center justify-center gap-2.5 self-start rounded-full bg-emerald-400 px-8 text-lg font-bold text-emerald-950 transition-colors hover:bg-emerald-300 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              Ver propiedades
+              <ArrowDown className="h-5 w-5" />
+            </a>
+          </div>
         </div>
+
+        {destacada && (
+          <Link
+            href={`/propiedad/${destacada.slug}`}
+            className="absolute right-4 top-28 hidden rounded-full bg-slate-950/70 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-950 md:block lg:right-8"
+          >
+            En la foto: {destacada.lugar}, {destacada.precio}
+          </Link>
+        )}
+
+        <div className="portada-hoja portada-hoja-izq" aria-hidden="true" />
+        <div className="portada-hoja portada-hoja-der" aria-hidden="true" />
+      </div>
+
+      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <IntentSelector />
       </div>
     </section>
   )
