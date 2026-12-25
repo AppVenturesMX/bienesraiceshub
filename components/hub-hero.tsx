@@ -16,7 +16,7 @@ export function HubHero({ destacada }: HubHeroProps) {
   return (
     <section className="relative isolate overflow-hidden bg-slate-950 text-white">
       <div className="relative flex min-h-[100svh] flex-col justify-end">
-        <div className="absolute inset-x-0 top-0 -z-10 h-[66%] overflow-hidden md:h-full" aria-hidden="true">
+        <div className="absolute inset-x-0 top-0 -z-10 h-[66%] overflow-hidden [mask-image:linear-gradient(to_bottom,black_85%,transparent_99%)] md:h-full md:[mask-image:none]" aria-hidden="true">
           <img
             src="/media/portada-arrecife.jpg"
             alt=""
@@ -33,7 +33,7 @@ export function HubHero({ destacada }: HubHeroProps) {
           >
             Abre la puerta <span className="md:block">a Baja California.</span>
           </h1>
-          <div className="portada-texto portada-texto-2 mt-7 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+          <div className="portada-texto portada-texto-2 mt-7 flex flex-col gap-7 lg:flex-row lg:items-center lg:gap-12">
             <p className="max-w-xl text-pretty text-lg leading-relaxed text-slate-100">{SITE_TAGLINE}</p>
             <a
               href="#propiedades"
