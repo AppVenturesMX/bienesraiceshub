@@ -8,8 +8,9 @@ import { SiteFooter } from "@/components/site-footer"
 import { FloatingButtons } from "@/components/floating-buttons"
 import { brandFont } from "@/lib/fonts"
 import { getAllProperties } from "@/lib/properties-db"
-import { SITE_NAME, SITE_URL } from "@/lib/site"
-import { AVISO_ISIS, videoHub, videoPoster, videos, videoSrc } from "@/lib/videos"
+import { getVideos } from "@/lib/contenido-db"
+import { jsonLdSeguro, SITE_NAME, SITE_URL, urlCompleta } from "@/lib/site"
+import { AVISO_ISIS, videoHub, videoPoster, videoSrc } from "@/lib/videos"
 
 export const dynamic = "force-dynamic"
 
@@ -28,12 +29,12 @@ export const metadata: Metadata = {
     locale: "es_MX",
     siteName: SITE_NAME,
     url: `${SITE_URL}/videos`,
-    images: [{ url: videoPoster(videos[1]), alt: "Isis, asesora virtual de Bienes Raíces Hub" }],
+    images: [{ url: "/media/casa-granizo.jpg", alt: "Isis, asesora virtual de Bienes Raíces Hub" }],
   },
 }
 
 export default async function VideosPage() {
-  const propiedades = await getAllProperties()
+  const [propiedades, videos] = await Promise.all([getAllProperties(), getVideos()])
   const lista = videos
     .map((video) => ({ video, propiedad: propiedades.find((p) => p.slug === video.slug) }))
     // Una propiedad vendida deja de anunciarse sola.
@@ -44,15 +45,15 @@ export default async function VideosPage() {
     "@type": "VideoObject",
     name: `${video.titulo}, ${video.lugar}`,
     description: video.frase,
-    thumbnailUrl: `${SITE_URL}${videoPoster(video)}`,
-    contentUrl: `${SITE_URL}${videoSrc(video)}`,
+    thumbnailUrl: urlCompleta(videoPoster(video)),
+    contentUrl: urlCompleta(videoSrc(video)),
     uploadDate: `${video.fecha}T12:00:00-08:00`,
     duration: `PT${video.segundos}S`,
   }))
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLd) }} />
       <Navbar mode="media" />
       <main className="bg-slate-950 text-white">
         <section className="mx-auto max-w-6xl px-4 pb-20 pt-32 sm:px-6 sm:pt-44">
@@ -77,13 +78,13 @@ export default async function VideosPage() {
                   )}
                   {propiedad?.status === "apartada" && " · Apartada"}
                 </p>
-                <Link
+                {propiedad && <Link
                   href={`/propiedad/${video.slug}`}
                   className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-white underline decoration-emerald-400 decoration-2 underline-offset-8 hover:text-emerald-300"
                 >
                   Ver fotos y detalles
                   <ArrowRight className="h-4 w-4" />
-                </Link>
+                </Link>}
               </li>
             ))}
           </ul>

@@ -12,6 +12,7 @@ import { SiteFooter } from "@/components/site-footer"
 import { FloatingButtons } from "@/components/floating-buttons"
 import { GENERAL_WHATSAPP_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WHATSAPP_NUMBER } from "@/lib/site"
 import { brandFont } from "@/lib/fonts"
+import { getArticulos, getVideos } from "@/lib/contenido-db"
 import { getAllProperties, getHeroMosaicImages } from "@/lib/properties-db"
 
 export const dynamic = "force-dynamic"
@@ -47,7 +48,9 @@ export async function generateMetadata(): Promise<Metadata> {
 const DESTACADAS = ["granizo-playas-tijuana", "arrecife-san-antonio-del-mar", "terreno-209m2-playas-de-tijuana"]
 
 export default async function Page() {
-  const properties = await getAllProperties()
+  const [properties, todosLosVideos, articulos] = await Promise.all([getAllProperties(), getVideos(), getArticulos()])
+  // Una propiedad vendida deja de anunciarse sola.
+  const videos = todosLosVideos.filter((v) => properties.find((p) => p.slug === v.slug)?.status !== "vendida")
   const destacadas = DESTACADAS.flatMap((slug) => properties.find((p) => p.slug === slug) ?? [])
   const otras = properties.filter((p) => !DESTACADAS.includes(p.slug))
   // La foto de portada es de Casa Arrecife; su precio y su estado salen de la base de datos.
@@ -116,7 +119,7 @@ export default async function Page() {
           </div>
         </section>
 
-        <HubMedia />
+        <HubMedia videos={videos} articulos={articulos} />
 
         <section className="bg-emerald-400 py-16 text-emerald-950 sm:py-20">
           <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[1.4fr_auto] lg:gap-16">

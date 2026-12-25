@@ -1,6 +1,7 @@
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 import type { ReactNode } from "react"
+import { AdminNav } from "@/components/admin-nav"
 import { sessionToken } from "@/lib/admin-auth"
 
 // Protege todo lo que cuelgue de /admin excepto la propia página de login.
@@ -19,5 +20,10 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     redirect("/admin/login")
   }
 
-  return <>{children}</>
+  return (
+    <>
+      <AdminNav />
+      {children}
+    </>
+  )
 }

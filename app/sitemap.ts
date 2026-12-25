@@ -1,13 +1,15 @@
 import type { MetadataRoute } from "next"
-import { articulos } from "@/lib/revista"
+import { getArticulos } from "@/lib/contenido-db"
 import { SITE_URL } from "@/lib/site"
 import { getAllProperties } from "@/lib/properties-db"
 
 // Sitemap dinámico — se regenera solo con cada alta/baja de propiedad
 // desde el panel (la fuente es la misma tabla Postgres que lee el sitio
 // público). Ver claude/estrategia-seo-google-oct-2026.md, sección 1.
+export const dynamic = "force-dynamic"
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const properties = await getAllProperties()
+  const [properties, articulos] = await Promise.all([getAllProperties(), getArticulos()])
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {

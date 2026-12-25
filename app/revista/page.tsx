@@ -4,8 +4,11 @@ import { Navbar } from "@/components/navbar"
 import { SiteFooter } from "@/components/site-footer"
 import { FloatingButtons } from "@/components/floating-buttons"
 import { brandFont } from "@/lib/fonts"
-import { articulos, fechaLarga } from "@/lib/revista"
+import { getArticulos } from "@/lib/contenido-db"
+import { fechaLarga } from "@/lib/revista"
 import { SITE_NAME, SITE_URL } from "@/lib/site"
+
+export const dynamic = "force-dynamic"
 
 const titulo = `Revista: mercado, guías y vida en la costa | ${SITE_NAME}`
 const descripcion =
@@ -22,12 +25,12 @@ export const metadata: Metadata = {
     locale: "es_MX",
     siteName: SITE_NAME,
     url: `${SITE_URL}/revista`,
-    images: [{ url: articulos[0].imagen.src, alt: articulos[0].imagen.alt }],
+    images: [{ url: "/media/revista/fachada-playas.jpg", alt: "Fachada blanca de una casa de dos pisos en Playas de Tijuana" }],
   },
 }
 
-export default function RevistaPage() {
-  const [portada, ...resto] = articulos
+export default async function RevistaPage() {
+  const [portada, ...resto] = await getArticulos()
 
   return (
     <>
@@ -43,7 +46,7 @@ export default function RevistaPage() {
         </header>
 
         <div className="mx-auto -mt-28 max-w-6xl px-4 pb-24 sm:-mt-40 sm:px-6">
-          <article className="group relative grid bg-white shadow-xl shadow-emerald-950/10 lg:grid-cols-[1.35fr_1fr]">
+          {portada && <article className="group relative grid bg-white shadow-xl shadow-emerald-950/10 lg:grid-cols-[1.35fr_1fr]">
             <img
               src={portada.imagen.src}
               alt={portada.imagen.alt}
@@ -64,7 +67,7 @@ export default function RevistaPage() {
                 <time dateTime={portada.fecha}>{fechaLarga(portada.fecha)}</time>, {portada.minutos} min de lectura
               </p>
             </div>
-          </article>
+          </article>}
 
           <div className="mt-16 grid gap-x-10 gap-y-14 md:grid-cols-2">
             {resto.map((a) => (

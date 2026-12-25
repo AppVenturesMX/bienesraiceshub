@@ -4,6 +4,11 @@
 // precalificación, cita y cierre — hacia preaprueba.com en cada una.
 
 export const SITE_NAME = "Bienes Raíces Hub"
+/** Dirección completa de un archivo, venga del sitio o de Vercel Blob. */
+export const urlCompleta = (u: string) => (u.startsWith("http") ? u : `${SITE_URL}${u}`)
+/** JSON-LD seguro dentro de <script>: el texto del panel no puede cerrar la etiqueta. */
+export const jsonLdSeguro = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c")
+
 export const SITE_TAGLINE =
   "Encuentra tu casa, precalifícate sin costo y llega a la firma con un mismo equipo."
 export const SITE_DESCRIPTION =

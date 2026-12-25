@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react"
 import { Play } from "lucide-react"
-import { videoPoster, videoSrc, type HubVideo } from "@/lib/videos"
+import { duracion, videoPoster, videoSrc, type HubVideo } from "@/lib/videos"
 
 /** Video vertical 9:16. No descarga nada hasta que la persona toca reproducir, y al iniciar pausa cualquier otro. */
 export function VideoPlayer({ video, className = "" }: { video: HubVideo; className?: string }) {
@@ -44,7 +44,7 @@ export function VideoPlayer({ video, className = "" }: { video: HubVideo; classN
             <Play className="ml-1 h-7 w-7 fill-current" />
           </span>
           <span className="absolute right-4 top-4 rounded-full bg-slate-950/75 px-2.5 py-1 text-xs font-semibold tabular-nums text-white">
-            0:{String(video.segundos).padStart(2, "0")}
+            {duracion(video.segundos)}
           </span>
         </button>
       )}

@@ -1,6 +1,6 @@
 import { VideoPlayer } from "@/components/video-player"
 import { WhatsAppIcon } from "@/components/whatsapp-icon"
-import { AVISO_ISIS, type HubVideo } from "@/lib/videos"
+import { AVISO_ISIS, duracion, type HubVideo } from "@/lib/videos"
 
 /** Video de Isis dentro de la ficha de la propiedad. Solo se muestra si la propiedad tiene uno. */
 export function PropertyVideo({ video, whatsappUrl }: { video: HubVideo; whatsappUrl: string }) {
@@ -11,7 +11,8 @@ export function PropertyVideo({ video, whatsappUrl }: { video: HubVideo; whatsap
         <div>
           <h2 className="text-balance text-3xl font-extrabold leading-tight sm:text-5xl">{video.frase}</h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-slate-300">
-            Isis te presenta {video.titulo}, en {video.lugar}, en {video.segundos} segundos.
+            {video.sinIsis ? "Conoce" : "Isis te presenta"} {video.titulo}, en {video.lugar}, en{" "}
+            {video.segundos < 60 ? `${video.segundos} segundos` : `${duracion(video.segundos)} minutos`}.
           </p>
           <a
             href={whatsappUrl}
@@ -22,7 +23,7 @@ export function PropertyVideo({ video, whatsappUrl }: { video: HubVideo; whatsap
             <WhatsAppIcon className="h-5 w-5" />
             Agendar visita
           </a>
-          <p className="mt-8 max-w-md text-sm leading-relaxed text-slate-400">{AVISO_ISIS}</p>
+          {!video.sinIsis && <p className="mt-8 max-w-md text-sm leading-relaxed text-slate-400">{AVISO_ISIS}</p>}
         </div>
       </div>
     </section>

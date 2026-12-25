@@ -1,19 +1,21 @@
 import Link from "next/link"
 import { ArrowRight, Play } from "lucide-react"
 import { brandFont } from "@/lib/fonts"
-import { articulos } from "@/lib/revista"
-import { videoPoster, videos } from "@/lib/videos"
+import type { Articulo } from "@/lib/revista"
+import { videoPoster, type HubVideo } from "@/lib/videos"
 
-/** Entrada a Videos y Revista desde el inicio: en celular el menú superior no muestra enlaces. */
-export function HubMedia() {
+/** Entrada a Videos y Revista desde el inicio. */
+export function HubMedia({ videos, articulos }: { videos: HubVideo[]; articulos: Articulo[] }) {
+  if (!videos.length && !articulos.length) return null
   return (
     <section className="bg-slate-950 py-20 text-white sm:py-24">
       <div className="mx-auto grid max-w-6xl gap-16 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
+        {videos.length > 0 && (
         <div>
           <h2 className={`${brandFont.className} text-balance text-4xl leading-[1.02] tracking-tight sm:text-5xl`}>Míralas en video</h2>
           <Link href="/videos" className="group mt-8 block" aria-label="Ver los videos de propiedades con Isis">
             <div className="grid grid-cols-3 gap-2 sm:gap-4">
-              {videos.map((v) => (
+              {videos.slice(0, 3).map((v) => (
                 <div key={v.id} className="relative overflow-hidden rounded-2xl">
                   <img src={videoPoster(v)} alt="" loading="lazy" className="aspect-[9/16] w-full object-cover" />
                   <span className="absolute inset-0 flex items-center justify-center">
@@ -30,6 +32,8 @@ export function HubMedia() {
             </span>
           </Link>
         </div>
+        )}
+        {articulos.length > 0 && (
         <div>
           <h2 className={`${brandFont.className} text-balance text-4xl leading-[1.02] tracking-tight sm:text-5xl`}>Lee la revista</h2>
           <ul className="mt-5 divide-y divide-white/15">
@@ -50,6 +54,7 @@ export function HubMedia() {
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
+        )}
       </div>
     </section>
   )

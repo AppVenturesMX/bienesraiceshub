@@ -15,7 +15,7 @@ import { FloatingButtons } from "@/components/floating-buttons"
 import { getPropertyWhatsAppUrl } from "@/lib/properties"
 import { getPropertyBySlug } from "@/lib/properties-db"
 import { SITE_NAME, SITE_URL } from "@/lib/site"
-import { videoDePropiedad } from "@/lib/videos"
+import { getVideos } from "@/lib/contenido-db"
 
 export const dynamic = "force-dynamic"
 
@@ -67,7 +67,7 @@ export default async function PropertyPage({ params }: PageProps) {
 
   const whatsappUrl = getPropertyWhatsAppUrl(property)
   const canonicalUrl = `${SITE_URL}/propiedad/${property.slug}`
-  const video = videoDePropiedad(property.slug)
+  const video = (await getVideos()).find((v) => v.slug === property.slug)
 
   // Datos estructurados (schema.org/JSON-LD) — ver
   // claude/estrategia-seo-google-oct-2026.md, sección 1. No se incluye la

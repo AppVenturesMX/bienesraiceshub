@@ -1,13 +1,16 @@
-// Artículos de la revista del Hub. El más reciente va primero y es la portada.
+// Primeros artículos de la revista. Los nuevos se agregan desde el panel
+// (/admin/revista); ver lib/contenido-db.ts. El más reciente es la portada.
 // Regla de la casa: ninguna cifra sin su fuente oficial en `fuentes`.
 export type Bloque =
   | { tipo: "texto"; titulo?: string; parrafos: string[] }
   | { tipo: "lista"; titulo?: string; puntos: string[] }
   | { tipo: "barras"; titulo: string; nota: string; datos: { nombre: string; valor: number; destacado?: boolean }[] }
 
+export const SECCIONES = ["Mercado", "Guías", "Vivir en la costa"] as const
+
 export type Articulo = {
   slug: string
-  seccion: "Mercado" | "Guías" | "Vivir en la costa"
+  seccion: (typeof SECCIONES)[number]
   titulo: string
   resumen: string
   fecha: string // AAAA-MM-DD
@@ -186,6 +189,5 @@ export const articulos: Articulo[] = [
   },
 ]
 
-export const articuloPorSlug = (slug: string) => articulos.find((a) => a.slug === slug)
 export const fechaLarga = (fecha: string) =>
   new Date(`${fecha}T12:00:00Z`).toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })

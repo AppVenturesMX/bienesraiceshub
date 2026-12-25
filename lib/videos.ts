@@ -1,6 +1,6 @@
 // Videos de Isis publicados en Facebook e Instagram, servidos desde el propio
 // sitio (public/media) para que carguen rápido y sin rastreadores externos.
-// Para agregar uno: subir <id>.mp4 y <id>.jpg a public/media y añadirlo aquí.
+// Los nuevos se agregan desde el panel (/admin/videos); ver lib/contenido-db.ts.
 export type HubVideo = {
   id: string
   /** Propiedad del catálogo. El precio y el estado siempre salen de la base de datos, nunca de aquí. */
@@ -9,6 +9,11 @@ export type HubVideo = {
   lugar: string
   frase: string
   segundos: number
+  /** Archivos subidos desde el panel. Sin ellos se usan /media/<id>.mp4 y .jpg. */
+  src?: string
+  poster?: string
+  /** Verdadero si Isis no aparece en el video. */
+  sinIsis?: boolean
   /** Fecha de publicación (AAAA-MM-DD), para los datos estructurados de Google. */
   fecha?: string
 }
@@ -51,9 +56,12 @@ export const videoHub: HubVideo = {
   segundos: 35,
 }
 
-export const videoSrc = (v: HubVideo) => `/media/${v.id}.mp4`
-export const videoPoster = (v: HubVideo) => `/media/${v.id}.jpg`
-export const videoDePropiedad = (slug: string) => videos.find((v) => v.slug === slug)
+export const videoSrc = (v: HubVideo) => v.src ?? `/media/${v.id}.mp4`
+export const videoPoster = (v: HubVideo) => v.poster ?? `/media/${v.id}.jpg`
+export const duracion = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`
 
 export const AVISO_ISIS =
   "Isis es una asesora virtual creada con inteligencia artificial. Las propiedades, los datos y sus fotos son reales."
+
+/** Peso máximo de un video subido desde el panel. */
+export const MAX_VIDEO_MB = 20
