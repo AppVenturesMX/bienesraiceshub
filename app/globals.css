@@ -221,3 +221,74 @@
     transform: scale(1.35);
   }
 }
+
+/* Sello 3D del Hub (components/hub-sello.tsx). Cambiar --sello cambia su tamaño. */
+.sello {
+  --sello: 5.5rem;
+  width: var(--sello);
+  height: var(--sello);
+  perspective: calc(var(--sello) * 5);
+  pointer-events: none;
+}
+.sello-giro,
+.sello-cara {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.sello-giro {
+  transform: rotateX(8deg) rotateY(-26deg);
+}
+.sello-canto,
+.sello-cara,
+.sello-marca {
+  position: absolute;
+  inset: 0;
+}
+.sello-canto {
+  border-radius: 50%;
+  background: #065f46;
+}
+.sello-canto:nth-child(odd) {
+  background: #047857;
+}
+.sello-cara > svg,
+.sello-marca {
+  backface-visibility: hidden;
+}
+.sello-frente {
+  transform: translateZ(calc(var(--sello) * 0.061));
+}
+.sello-reverso {
+  transform: rotateY(180deg) translateZ(calc(var(--sello) * 0.061));
+}
+@media (min-width: 768px) {
+  .sello {
+    --sello: 9rem;
+  }
+}
+@media (min-width: 1280px) {
+  .sello {
+    --sello: 11rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sello-giro {
+    animation: sello-gira 12s ease-in-out 0.6s infinite both;
+  }
+}
+@keyframes sello-gira {
+  0% {
+    transform: rotateX(8deg) rotateY(-32deg);
+  }
+  30% {
+    transform: rotateX(4deg) rotateY(30deg);
+  }
+  60% {
+    transform: rotateX(8deg) rotateY(-32deg);
+  }
+  100% {
+    transform: rotateX(8deg) rotateY(328deg);
+  }
+}

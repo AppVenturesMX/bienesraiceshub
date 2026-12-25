@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { ArrowDown } from "lucide-react"
+import { HubSello } from "./hub-sello"
 import { IntentSelector } from "./intent-selector"
 import { brandFont } from "@/lib/fonts"
 import { SITE_TAGLINE } from "@/lib/site"
@@ -28,12 +29,19 @@ export function HubHero({ destacada }: HubHeroProps) {
         </div>
 
         <div className="mx-auto w-full max-w-6xl px-4 pb-32 pt-32 sm:px-6 md:pb-16">
+          <div className="relative">
           <h1
             className={`${brandFont.className} portada-texto text-[clamp(3.25rem,9vw,8.25rem)] leading-[0.92] tracking-[-0.045em]`}
           >
-            Abre la puerta <span className="md:block">a Baja California.</span>
+            Abre la puerta{" "}
+            <span className="block">
+              a Baja <br className="md:hidden" />
+              California.
+            </span>
           </h1>
-          <div className="portada-texto portada-texto-2 mt-7 flex flex-col gap-7 lg:flex-row lg:items-center lg:gap-12">
+          <HubSello className="absolute bottom-0 right-0" />
+          </div>
+          <div className="portada-texto portada-texto-2 mt-7 flex flex-col gap-7 xl:flex-row xl:items-center xl:gap-12">
             <p className="max-w-xl text-pretty text-lg leading-relaxed text-slate-100">{SITE_TAGLINE}</p>
             <a
               href="#propiedades"
