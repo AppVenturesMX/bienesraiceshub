@@ -6,7 +6,7 @@ import { HubWhyUs } from "@/components/hub-why-us"
 import { HubHowItWorks } from "@/components/hub-how-it-works"
 import { HubMedia } from "@/components/hub-media"
 import { HubCtaBand } from "@/components/hub-cta-band"
-import { PropertyCard } from "@/components/property-card"
+import { FeaturedPropertyCard, PropertyCard } from "@/components/property-card"
 import { Reveal } from "@/components/reveal"
 import { SiteFooter } from "@/components/site-footer"
 import { FloatingButtons } from "@/components/floating-buttons"
@@ -43,8 +43,13 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
+// Las tres que abren el directorio, en este orden. Para cambiar una, basta con poner su slug.
+const DESTACADAS = ["granizo-playas-tijuana", "arrecife-san-antonio-del-mar", "terreno-209m2-playas-de-tijuana"]
+
 export default async function Page() {
   const properties = await getAllProperties()
+  const destacadas = DESTACADAS.flatMap((slug) => properties.find((p) => p.slug === slug) ?? [])
+  const otras = properties.filter((p) => !DESTACADAS.includes(p.slug))
   // La foto de portada es de Casa Arrecife; su precio y su estado salen de la base de datos.
   const arrecife = properties.find((p) => p.slug === "arrecife-san-antonio-del-mar")
   const destacada =
@@ -94,13 +99,20 @@ export default async function Page() {
             <p className="mt-5 max-w-xl text-lg text-slate-600">
               Selecciona la que más te interese y tu asesor te contacta de inmediato.
             </p>
-            <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-6">
-              {properties.map((p, i) => (
-                <Reveal key={p.slug} className={i < 2 ? "lg:col-span-3" : "lg:col-span-2"}>
-                  <PropertyCard property={p} grande={i < 2} />
-                </Reveal>
-              ))}
-            </div>
+          </div>
+          <div className="mx-auto mt-12 grid max-w-7xl gap-x-6 gap-y-12 px-4 sm:px-6 md:grid-cols-3">
+            {destacadas.map((p) => (
+              <Reveal key={p.slug}>
+                <FeaturedPropertyCard property={p} />
+              </Reveal>
+            ))}
+          </div>
+          <div className="mx-auto mt-16 grid max-w-7xl gap-x-6 gap-y-14 px-4 sm:grid-cols-2 sm:px-6 lg:mt-20 lg:grid-cols-3">
+            {otras.map((p) => (
+              <Reveal key={p.slug}>
+                <PropertyCard property={p} />
+              </Reveal>
+            ))}
           </div>
         </section>
 
