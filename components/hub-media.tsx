@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { ArrowRight, Play } from "lucide-react"
+import { brandFont } from "@/lib/fonts"
 import { articulos } from "@/lib/revista"
 import { videoPoster, videos } from "@/lib/videos"
 
@@ -9,7 +10,7 @@ export function HubMedia() {
     <section className="bg-slate-950 py-20 text-white sm:py-24">
       <div className="mx-auto grid max-w-6xl gap-16 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
         <div>
-          <h2 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">Míralas en video</h2>
+          <h2 className={`${brandFont.className} text-balance text-4xl leading-[1.02] tracking-tight sm:text-5xl`}>Míralas en video</h2>
           <Link href="/videos" className="group mt-8 block" aria-label="Ver los videos de propiedades con Isis">
             <div className="grid grid-cols-3 gap-2 sm:gap-4">
               {videos.map((v) => (
@@ -30,7 +31,7 @@ export function HubMedia() {
           </Link>
         </div>
         <div>
-          <h2 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">Lee la revista</h2>
+          <h2 className={`${brandFont.className} text-balance text-4xl leading-[1.02] tracking-tight sm:text-5xl`}>Lee la revista</h2>
           <ul className="mt-5 divide-y divide-white/15">
             {articulos.slice(0, 3).map((a) => (
               <li key={a.slug}>

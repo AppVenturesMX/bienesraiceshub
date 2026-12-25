@@ -11,6 +11,7 @@ import { Reveal } from "@/components/reveal"
 import { SiteFooter } from "@/components/site-footer"
 import { FloatingButtons } from "@/components/floating-buttons"
 import { GENERAL_WHATSAPP_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WHATSAPP_NUMBER } from "@/lib/site"
+import { brandFont } from "@/lib/fonts"
 import { getAllProperties, getHeroMosaicImages } from "@/lib/properties-db"
 
 export const dynamic = "force-dynamic"
@@ -85,18 +86,18 @@ export default async function Page() {
 
         <HubWhyUs />
 
-        <section id="propiedades" className="scroll-mt-20 bg-slate-50 py-20 sm:py-24">
+        <section id="propiedades" className="scroll-mt-20 bg-slate-50 py-20 sm:py-28">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <h2 className="text-balance text-center text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            <h2 className={`${brandFont.className} text-balance text-4xl leading-[1.02] tracking-tight sm:text-6xl text-slate-900`}>
               Propiedades disponibles
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-center text-slate-600">
+            <p className="mt-5 max-w-xl text-lg text-slate-600">
               Selecciona la que más te interese y tu asesor te contacta de inmediato.
             </p>
-            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {properties.map((p) => (
-                <Reveal key={p.slug}>
-                  <PropertyCard property={p} />
+            <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-6">
+              {properties.map((p, i) => (
+                <Reveal key={p.slug} className={i < 2 ? "lg:col-span-3" : "lg:col-span-2"}>
+                  <PropertyCard property={p} grande={i < 2} />
                 </Reveal>
               ))}
             </div>
@@ -105,27 +106,25 @@ export default async function Page() {
 
         <HubMedia />
 
-        <section className="bg-white py-20 sm:py-24">
-          <div className="mx-auto max-w-3xl px-4 sm:px-6">
-            <Reveal>
-              <div className="rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 p-10 text-center shadow-xl">
-                <h2 className="text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                  ¿No encontraste lo que buscas?
-                </h2>
-                <p className="mx-auto mt-4 max-w-lg text-slate-300">
-                  Cuéntale a tu asesor qué necesitas — ya sea que estés buscando una propiedad
-                  en otra zona, vender tu propiedad o rentar — y te contacta directo.
-                </p>
-                <a
-                  href={GENERAL_WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center justify-center rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold text-emerald-950 shadow-md transition-colors hover:bg-emerald-400"
-                >
-                  Escríbele a tu asesor
-                </a>
-              </div>
-            </Reveal>
+        <section className="bg-emerald-400 py-16 text-emerald-950 sm:py-20">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[1.4fr_auto] lg:gap-16">
+            <div>
+              <h2 className={`${brandFont.className} text-balance text-4xl leading-[1.02] tracking-tight sm:text-5xl`}>
+                ¿No encontraste lo que buscas?
+              </h2>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed">
+                Cuéntale a tu asesor qué necesitas, ya sea que estés buscando una propiedad en otra
+                zona, vender tu propiedad o rentar, y te contacta directo.
+              </p>
+            </div>
+            <a
+              href={GENERAL_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-14 items-center justify-center justify-self-start rounded-full bg-emerald-950 px-8 text-lg font-bold text-white transition-colors hover:bg-slate-950 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-emerald-950"
+            >
+              Escríbele a tu asesor
+            </a>
           </div>
         </section>
 

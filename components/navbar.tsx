@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { HubMark } from "./hub-mark"
+import { MobileMenu } from "./mobile-menu"
 import { WhatsAppIcon } from "./whatsapp-icon"
 import { GENERAL_WHATSAPP_URL, SITE_NAME } from "@/lib/site"
 import { brandFont } from "@/lib/fonts"
@@ -114,15 +115,20 @@ export function Navbar({ mode = "hub", whatsappUrl = GENERAL_WHATSAPP_URL }: Nav
           )}
         </div>
 
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
         <a
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-emerald-400 to-emerald-500 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-emerald-500/50 ring-1 ring-white/40 transition-all hover:-translate-y-0.5 hover:from-emerald-300 hover:to-emerald-400 hover:shadow-emerald-400/60 sm:gap-2 sm:px-6 sm:py-3 sm:text-base"
         >
-          <WhatsAppIcon className="h-4 w-4 sm:h-5 sm:w-5" />
-          Agendar visita
+          <WhatsAppIcon className="hidden h-5 w-5 sm:block" />
+          <span>
+            Agendar<span className="max-sm:sr-only"> visita</span>
+          </span>
         </a>
+        <MobileMenu />
+        </div>
       </nav>
     </header>
   )

@@ -1,5 +1,6 @@
 import { Handshake, ShieldCheck, UserCheck } from "lucide-react"
 import { Reveal } from "@/components/reveal"
+import { brandFont } from "@/lib/fonts"
 
 const razones = [
   {
@@ -24,31 +25,29 @@ const razones = [
 
 export function HubWhyUs() {
   return (
-    <section id="nosotros" className="scroll-mt-20 bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section id="nosotros" className="scroll-mt-20 bg-white py-20 sm:py-28">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <Reveal>
-          <h2 className="text-balance text-center text-3xl font-extrabold text-slate-800 sm:text-4xl">
+          <h2 className={`${brandFont.className} text-balance text-4xl leading-[1.02] tracking-tight sm:text-6xl text-slate-900`}>
             ¿Por qué buscar tu propiedad aquí?
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-slate-600">
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-slate-600">
             Cada propiedad de este directorio pasa por el mismo proceso de precalificación y
-            acompañamiento — no es un portal abierto a cualquiera.
+            acompañamiento. No es un portal abierto a cualquiera.
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-3">
-          {razones.map((razon, i) => (
-            <Reveal key={razon.title} delay={i * 0.1}>
-              <div className="h-full rounded-2xl border border-emerald-100 bg-white p-8 shadow-sm transition-shadow hover:shadow-md">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-600">
-                  <razon.icon className="h-7 w-7" />
-                </div>
-                <h3 className="mt-6 text-xl font-bold text-slate-800">{razon.title}</h3>
+        <ul className="divide-y divide-emerald-100 border-y border-emerald-100">
+          {razones.map((razon) => (
+            <li key={razon.title} className="flex gap-5 py-7 sm:gap-7 sm:py-9">
+              <razon.icon className="mt-1 h-8 w-8 shrink-0 text-emerald-600" />
+              <div>
+                <h3 className="text-xl font-bold text-slate-900 sm:text-2xl">{razon.title}</h3>
                 <p className="mt-2 leading-relaxed text-slate-600">{razon.description}</p>
               </div>
-            </Reveal>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )

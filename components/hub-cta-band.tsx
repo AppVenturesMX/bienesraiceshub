@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/reveal"
 import { WhatsAppIcon } from "./whatsapp-icon"
 import { SocMark } from "./soc-mark"
+import { brandFont } from "@/lib/fonts"
 import { GENERAL_WHATSAPP_URL, PREAPRUEBA_URL } from "@/lib/site"
 
 const ctaClass =
@@ -11,7 +12,7 @@ export function HubCtaBand() {
     <section className="bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 py-20 text-center text-white sm:py-24">
       <div className="mx-auto max-w-2xl px-4 sm:px-6">
         <Reveal>
-          <h2 className="text-balance text-3xl font-extrabold sm:text-4xl">
+          <h2 className={`${brandFont.className} text-balance text-4xl leading-[1.05] tracking-tight sm:text-5xl`}>
             ¿Listo para encontrar tu próxima propiedad?
           </h2>
           <p className="mt-3 text-slate-300">

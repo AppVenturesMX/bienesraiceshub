@@ -42,7 +42,7 @@ export function HubHero({ destacada }: HubHeroProps) {
           <HubSello className="absolute bottom-0 right-0" />
           </div>
           <div className="portada-texto portada-texto-2 mt-7 flex flex-col gap-7 xl:flex-row xl:items-center xl:gap-12">
-            <p className="max-w-xl text-pretty text-lg leading-relaxed text-slate-100">{SITE_TAGLINE}</p>
+            <p className="max-w-xl text-pretty text-xl leading-relaxed text-slate-100">{SITE_TAGLINE}</p>
             <a
               href="#propiedades"
               className="inline-flex min-h-14 shrink-0 items-center justify-center gap-2.5 self-start rounded-full bg-emerald-400 px-8 text-lg font-bold text-emerald-950 transition-colors hover:bg-emerald-300 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white"

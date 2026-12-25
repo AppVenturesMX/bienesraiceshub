@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/reveal"
+import { brandFont } from "@/lib/fonts"
 
 const pasos = [
   {
@@ -25,28 +26,26 @@ const pasos = [
 
 export function HubHowItWorks() {
   return (
-    <section id="como-funciona" className="scroll-mt-20 bg-slate-900 py-20 text-white sm:py-24">
+    <section id="como-funciona" className="scroll-mt-20 bg-emerald-950 py-20 text-white sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
-          <h2 className="text-balance text-center text-3xl font-extrabold sm:text-4xl">Cómo funciona</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-emerald-100/90">
+          <h2 className={`${brandFont.className} text-balance text-4xl leading-[1.02] tracking-tight sm:text-6xl`}>Cómo funciona</h2>
+          <p className="mt-5 max-w-xl text-lg text-emerald-100">
             De ver una propiedad a tener las llaves, en cuatro pasos.
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {pasos.map((paso, i) => (
-            <Reveal key={paso.numero} delay={i * 0.1}>
-              <div className="h-full rounded-2xl border border-white/10 bg-white/5 p-7">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-emerald-500 text-lg font-extrabold text-white shadow-md shadow-emerald-500/30 ring-1 ring-white/20">
-                  {paso.numero}
-                </span>
-                <h3 className="mt-5 text-lg font-bold text-white">{paso.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">{paso.description}</p>
-              </div>
-            </Reveal>
+        <ol className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {pasos.map((paso) => (
+            <li key={paso.numero} className="border-t-2 border-emerald-400 pt-5">
+              <span className={`${brandFont.className} block text-7xl leading-none tracking-tighter text-emerald-400`}>
+                {paso.numero}
+              </span>
+              <h3 className="mt-6 text-xl font-bold">{paso.title}</h3>
+              <p className="mt-2 leading-relaxed text-emerald-100">{paso.description}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )
